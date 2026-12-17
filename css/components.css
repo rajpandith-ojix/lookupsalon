@@ -1023,9 +1023,29 @@
   }
 
   .experts__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
+    display: flex;
+    gap: 1.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    cursor: grab;
+    padding-block-end: 0.5rem;
+  }
+
+  .experts__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .experts__grid.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+
+  .expert-card {
+    flex: 0 0 88%;
+    scroll-snap-align: center;
   }
 
   .expert-card__media {

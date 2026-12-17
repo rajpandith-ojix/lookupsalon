@@ -82,27 +82,40 @@
       padding-block: 3.5rem 4.25rem;
     }
 
-    /* Mobile Vertical Editorial Celebrity Stack */
+    /* Mobile GSAP ScrollTrigger Overlapping Celebrity Panels */
     .celebrity-stage {
-      height: auto;
-      min-height: 0;
-      padding-block: var(--space-section-sm);
-      overflow: visible;
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 36rem;
+      overflow: hidden;
     }
 
     .celebrity-slide {
-      position: static;
-      padding-block: 2.25rem;
-      border-block-end: 1px solid var(--border-taupe);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding-block: 5.25rem 2rem;
+      border-block-start: 1px solid var(--border-taupe);
+      background-color: var(--color-warm-ivory);
+      box-shadow: 0 -18px 42px rgba(4, 37, 40, 0.16);
+      will-change: transform, opacity;
+      pointer-events: auto;
     }
 
-    .celebrity-slide:last-child {
-      border-block-end: 0;
+    .celebrity-slide:nth-child(2n) {
+      background-color: var(--color-soft-beige);
+    }
+
+    .celebrity-slide:nth-child(3n) {
+      background-color: var(--color-cream);
     }
 
     .celebrity-slide__grid {
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      gap: 1rem;
+      align-content: center;
     }
 
     .celebrity-slide[data-align="right"] .celebrity-slide__media,
@@ -113,18 +126,48 @@
     }
 
     .celebrity-slide__media {
-      max-height: none;
+      max-height: 48dvh;
       width: 100%;
+      border-radius: var(--radius-sharp);
     }
 
-    .celebrity-stage__hud,
+    .celebrity-slide__name {
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      margin-block-end: 0.5rem;
+    }
+
+    .celebrity-slide__desc {
+      font-size: var(--text-body);
+    }
+
+    .celebrity-stage__hud {
+      inset-block-end: 0.875rem;
+    }
+
     .celebrity-stage__rail {
       display: none;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .celebrity-stage {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+      }
+
+      .celebrity-slide {
+        position: static;
+        padding-block: 2rem;
+        box-shadow: none;
+      }
+    }
+
     .experts__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
+      gap: 1.25rem;
+    }
+
+    .expert-card {
+      flex: 0 0 88%;
     }
 
     .gallery__grid {
@@ -172,8 +215,11 @@
     }
 
     .experts__grid {
-      grid-template-columns: 1fr;
-      gap: 2.25rem;
+      gap: 1rem;
+    }
+
+    .expert-card {
+      flex: 0 0 88%;
     }
 
     .gallery__grid {

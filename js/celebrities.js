@@ -384,4 +384,71 @@ export function initCelebrityShowcase(lenis) {
       });
     };
   });
+
+  // Mobile Overlapping Stacked Guest Scroll Animation (<= 900px)
+  mm.add('(max-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+    const total = slides.length;
+
+    slides.forEach((slide, i) => {
+      gsapLib.set(slide, {
+        yPercent: i === 0 ? 0 : 100,
+        scale: 1,
+        opacity: 1,
+        filter: 'blur(0px)',
+        zIndex: 10 + i,
+      });
+    });
+
+    const mobileTl = gsapLib.timeline({
+      scrollTrigger: {
+        trigger: section,
+        pin: stage,
+        scrub: 0.55,
+        start: 'top top',
+        end: () => `+=${(total - 1) * window.innerHeight * 0.85}`,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          if (!counterEl) return;
+          const idx = Math.min(total - 1, Math.max(0, Math.round(self.progress * (total - 1))));
+          counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        },
+      },
+    });
+
+    for (let i = 0; i < total - 1; i++) {
+      const currSlide = slides[i];
+      const nextSlide = slides[i + 1];
+
+      // Previous guest stays behind as a receding background layer
+      mobileTl.to(
+        currSlide,
+        {
+          scale: 0.92,
+          opacity: 0.5,
+          filter: 'blur(3px)',
+          duration: 0.9,
+          ease: 'power2.out',
+        },
+        i
+      );
+
+      // Next guest enters from below (translateY 100% -> 0%) and overlaps previous guest
+      mobileTl.to(
+        nextSlide,
+        {
+          yPercent: 0,
+          duration: 0.9,
+          ease: 'power2.out',
+        },
+        i
+      );
+    }
+
+    return () => {
+      slides.forEach((slide) => {
+        gsapLib.set(slide, { clearProps: 'all' });
+      });
+    };
+  });
 }

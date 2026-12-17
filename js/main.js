@@ -155,6 +155,38 @@ function initSmoothScroll() {
   return lenis;
 }
 
+function initExpertsCarousel() {
+  const track = document.querySelector('.experts__grid');
+  if (!track) return;
+
+  let isDown = false;
+  let startX = 0;
+  let scrollStart = 0;
+
+  track.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch') return;
+    isDown = true;
+    startX = event.pageX;
+    scrollStart = track.scrollLeft;
+    track.classList.add('is-dragging');
+  });
+
+  window.addEventListener('pointermove', (event) => {
+    if (!isDown) return;
+    const dx = event.pageX - startX;
+    track.scrollLeft = scrollStart - dx;
+  });
+
+  const endDrag = () => {
+    if (!isDown) return;
+    isDown = false;
+    track.classList.remove('is-dragging');
+  };
+
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const lenis = initSmoothScroll();
   initPreloader();
@@ -162,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroCarousel();
   initCelebrityShowcase(lenis);
   initServices();
+  initExpertsCarousel();
   initGallery();
   initBooking();
   initRevealAnimations();
