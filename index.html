@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LookUp Salon | Luxury Unisex Hair, Grooming &amp; Beauty Studio</title>
+  <meta name="description" content="LookUp Salon is a luxury unisex salon offering precision haircuts, lived-in color, beard grooming, and restorative scalp and skin rituals for women and men.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#053539">
+  <link rel="canonical" href="https://sorelsalon.example.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sorel Hair &amp; Grooming | Luxury Unisex Salon">
+  <meta property="og:description" content="Precision cuts, dimensional color, and restorative grooming for women and men under one calm roof.">
+  <meta property="og:image" content="assets/images/hero-main.jpg">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Preload LCP Hero Image -->
+  <link rel="preload" as="image" href="assets/images/hero-slide-1.webp">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "LookUp Salon",
+    "description": "Unisex hair salon and grooming atelier offering precision haircuts, color, beard grooming, and botanical scalp rituals.",
+    "url": "https://sorelsalon.example.com/",
+    "telephone": "+1-555-234-8910",
+    "priceRange": "$$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "418 Mercer Street, Suite 2B",
+      "addressLocality": "Downtown District",
+      "addressRegion": "NY",
+      "postalCode": "10013",
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "09:00",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "10:00",
+        "closes": "17:00"
+      }
+    ]
+  }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="is-preloader-active">
+  <!-- Glass Door Opening Preloader -->
+  <div class="salon-preloader" id="salon-preloader" role="status" aria-label="Entering LookUp Salon">
+    <div class="preloader-ambient" aria-hidden="true"></div>
+    <div class="preloader-doors" aria-hidden="true">
+      <div class="preloader-door preloader-door--left">
+        <div class="preloader-door__glass">
+          <div class="preloader-door__reflection"></div>
+        </div>
+        <div class="preloader-door__handle"></div>
+      </div>
+      <div class="preloader-door preloader-door--right">
+        <div class="preloader-door__glass">
+          <div class="preloader-door__reflection"></div>
+        </div>
+        <div class="preloader-door__handle"></div>
+      </div>
+    </div>
+    <div class="preloader-signboard">
+      <img
+        src="assets/images/lookup-logo.webp"
+        alt="LookUp Salon"
+        class="preloader-signboard__logo"
+        width="591"
+        height="331"
+      >
+      <span class="preloader-signboard__status">Opening Studio</span>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1. Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a href="#home" class="brand-mark" aria-label="LookUp Salon Home">
+        <img
+          src="assets/images/lookup-logo.webp"
+          alt="LookUp Salon — Look Good, Feel Great, Be You"
+          class="brand-mark__img"
+          width="591"
+          height="331"
+        >
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#home">Home</a></li>
+          <li><a class="site-nav__link" href="#about">About</a></li>
+          <li><a class="site-nav__link" href="#services">Services</a></li>
+          <li><a class="site-nav__link" href="#experts">Our Experts</a></li>
+          <li><a class="site-nav__link" href="#gallery">Gallery</a></li>
+          <li><a class="site-nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions__desktop">
+        <a href="#booking" class="btn btn--primary btn--sm">Book Appointment</a>
+      </div>
+
+      <div class="header-actions__mobile">
+        <a href="#booking" class="btn btn--primary btn--sm">Book</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
+    <div class="mobile-drawer__panel">
+      <div>
+        <div class="mobile-drawer__top">
+          <span class="brand-mark__name">LookUp Salon</span>
+          <button type="button" class="mobile-drawer__close" id="drawer-close" aria-label="Close navigation menu">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mobile-drawer__nav" aria-label="Mobile links">
+          <a class="mobile-drawer__link" href="#home">Home</a>
+          <a class="mobile-drawer__link" href="#about">About</a>
+          <a class="mobile-drawer__link" href="#services">Services</a>
+          <a class="mobile-drawer__link" href="#experts">Our Experts</a>
+          <a class="mobile-drawer__link" href="#gallery">Gallery</a>
+          <a class="mobile-drawer__link" href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="mobile-drawer__footer">
+        <p class="mobile-drawer__hours">Tue–Sat 09:00–20:00 · Sun 10:00–17:00</p>
+        <a href="#booking" class="btn btn--primary">Book an Appointment</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <!-- 2. Hero Section — Cinematic Background Carousel -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero-carousel" aria-roledescription="carousel" aria-label="LookUp Salon showcase">
+        <div class="hero-carousel__track">
+          <div class="hero-carousel__slide is-active" aria-hidden="false">
+            <img
+              src="assets/images/hero-slide-1.webp"
+              alt="Modern LookUp Salon interior with oval illuminated mirrors, cream chairs, and warm brass lighting"
+              width="1200"
+              height="655"
+              fetchpriority="high"
+            >
+          </div>
+          <div class="hero-carousel__slide" aria-hidden="true">
+            <img
+              src="assets/images/hero-slide-2.webp"
+              alt="Male and female salon guests enjoying their styled hair in LookUp Salon"
+              width="1408"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              style="object-position: center 22%;"
+            >
+          </div>
+          <div class="hero-carousel__slide" aria-hidden="true">
+            <img
+              src="assets/images/hero-slide-3.webp"
+              alt="Master barber performing a precision scissor-over-comb haircut on a male client"
+              width="1100"
+              height="733"
+              loading="lazy"
+              decoding="async"
+              style="object-position: center 20%;"
+            >
+          </div>
+          <div class="hero-carousel__slide" aria-hidden="true">
+            <img
+              src="assets/images/hero-slide-4.webp"
+              alt="Female hairstylist styling a female guest's glossy brunette waves in warm studio lighting"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              style="object-position: center 18%;"
+            >
+          </div>
+          <div class="hero-carousel__slide" aria-hidden="true">
+            <img
+              src="assets/images/hero-slide-5.webp"
+              alt="Stylist carefully finishing a client's hairstyle inside LookUp Salon"
+              width="1408"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              style="object-position: center 20%;"
+            >
+          </div>
+        </div>
+
+        <div class="hero__scrim" aria-hidden="true"></div>
+
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <span class="hero__eyebrow">WELCOME TO LOOKUP SALON</span>
+            <h1 class="hero__title" id="hero-heading">
+              Look Good. Feel Great. Be You.
+            </h1>
+            <p class="hero__desc">
+              Discover a place where style meets expertise. From precision haircuts to personalized beauty experiences, our professionals help you look and feel your best.
+            </p>
+            <div class="hero__actions">
+              <a href="#booking" class="btn btn--light">Book Appointment</a>
+              <a href="#services" class="btn btn--outline-light">Explore Our Services</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="container hero-carousel__controls" role="group" aria-label="Hero slide controls">
+          <button type="button" class="hero-carousel__dot is-active" aria-label="Show slide 1: Salon Interior" aria-pressed="true"></button>
+          <button type="button" class="hero-carousel__dot" aria-label="Show slide 2: Male and Female Guests" aria-pressed="false"></button>
+          <button type="button" class="hero-carousel__dot" aria-label="Show slide 3: Men's Precision Haircut" aria-pressed="false"></button>
+          <button type="button" class="hero-carousel__dot" aria-label="Show slide 4: Women's Hair Styling" aria-pressed="false"></button>
+          <button type="button" class="hero-carousel__dot" aria-label="Show slide 5: Finishing Touches" aria-pressed="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 Celebrity Editorial Showcase (Scroll-Driven GSAP Stage) -->
+    <section class="celebrity-showcase" id="celebrity-showcase" aria-labelledby="celebrity-showcase-heading">
+      <h2 class="sr-only" id="celebrity-showcase-heading">Celebrity Guests Editorial Showcase</h2>
+      <div class="celebrity-stage" id="celebrity-stage"></div>
+      <div class="celebrity-stage__rail" id="celebrity-rail" aria-label="Guest navigation"></div>
+      <div class="celebrity-stage__hud" aria-hidden="true">
+        <span class="celebrity-stage__tag">Editorial Guests</span>
+        <span class="celebrity-stage__hint" id="celebrity-hint">Scroll to explore</span>
+        <span class="celebrity-stage__progress tabular-nums" id="celebrity-progress">01 / 04</span>
+      </div>
+    </section>
+
+    <!-- 3. About the Salon -->
+    <section class="section section--offwhite" id="about" aria-labelledby="about-heading">
+      <div class="container about__grid">
+        <div class="about__media reveal reveal-media media-zoom">
+          <img
+            src="assets/images/about-studio.jpg"
+            alt="Sunlit interior of Sorel Hair and Grooming featuring warm ivory plaster walls, oak mirrors, and leather chairs"
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
+            data-parallax="image"
+            data-parallax-speed="0.28"
+            data-parallax-max="22"
+          >
+        </div>
+
+        <div class="about__content reveal" style="--stagger: 1;">
+          <span class="section-header__kicker">About the Studio</span>
+          <h2 id="about-heading">One craft, every texture, zero rush.</h2>
+          <p class="lead-text">
+            LookUp Salon was founded on a straightforward premise: great haircare and classic barbering belong in the same quiet room, guided by bone structure, growth patterns, and daily routine.
+          </p>
+          <p>
+            Every visit begins with an unhurried diagnostic consultation. Whether you sit down for dimensional balayage, a scissor-over-comb taper, or a steamed scalp ritual, our team works with hospital-grade tool sterilization and botanical, sulfate-free formulations.
+          </p>
+          <div class="about__pillars">
+            <div>
+              <h3 class="about__pillar-title">Diagnostic First</h3>
+              <p class="about__pillar-text">Cuts and color formulas mapped to how your hair settles six weeks later.</p>
+            </div>
+            <div>
+              <h3 class="about__pillar-title">Quiet Acoustics</h3>
+              <p class="about__pillar-text">Spaced chairs, natural daylight, and calm pacing with zero assembly-line noise.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Services Section -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-header__kicker">Service Menu</span>
+            <h2 id="services-heading">Tailored for women and men.</h2>
+          </div>
+          <p class="section-header__lead">
+            Switch between Men’s and Women’s menus below. Final recommendations and timing are confirmed during your consultation.
+          </p>
+        </div>
+
+        <div class="services__controls reveal">
+          <div class="tablist" role="tablist" aria-label="Service categories">
+            <button
+              type="button"
+              role="tab"
+              class="tablist__tab"
+              id="tab-women"
+              data-category="women"
+              aria-selected="false"
+              aria-controls="panel-women"
+              tabindex="-1"
+            >
+              Women’s Services
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="tablist__tab"
+              id="tab-men"
+              data-category="men"
+              aria-selected="true"
+              aria-controls="panel-men"
+              tabindex="0"
+            >
+              Men’s Services
+            </button>
+          </div>
+          <p class="services__note">Includes consultation &amp; botanical wash</p>
+        </div>
+
+        <div
+          id="panel-women"
+          class="service-panel"
+          role="tabpanel"
+          aria-labelledby="tab-women"
+          hidden
+        >
+          <div class="services__grid" id="services-list-women"></div>
+        </div>
+
+        <div
+          id="panel-men"
+          class="service-panel"
+          role="tabpanel"
+          aria-labelledby="tab-men"
+        >
+          <div class="services__grid" id="services-list-men"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Why Choose Us (Espresso Dark Anchor) -->
+    <section class="section section--espresso" id="why-us" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-header__kicker">Why Choose LookUp</span>
+            <h2 id="why-heading">Built on hygiene, craft, and calm.</h2>
+          </div>
+          <p class="section-header__lead">
+            Luxury is measured in how well a cut grows out, how clean the station is, and how respected your time feels.
+          </p>
+        </div>
+
+        <div class="why__grid">
+          <div class="reveal">
+            <div class="why__media reveal-media media-zoom">
+              <img
+                src="assets/images/women-spa.jpg"
+                alt="Botanical scalp and hair spa treatment at a dark espresso wood and travertine wash basin"
+                width="960"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                data-parallax="image"
+                data-parallax-speed="0.28"
+                data-parallax-max="22"
+              >
+            </div>
+            <p class="why__caption">
+              Dedicated acoustic wash sanctuary featuring micro-mist steam and pH-balanced botanical apothecary care.
+            </p>
+          </div>
+
+          <ol class="why__list reveal" style="--stagger: 1;">
+            <li class="why__item">
+              <span class="why__num tabular-nums">01</span>
+              <div>
+                <h3 class="why__title">Experienced Specialists</h3>
+                <p class="why__desc">Every stylist and master barber brings at least 7 years of studio floor and editorial experience.</p>
+              </div>
+            </li>
+            <li class="why__item">
+              <span class="why__num tabular-nums">02</span>
+              <div>
+                <h3 class="why__title">Clinical &amp; Botanical Formulations</h3>
+                <p class="why__desc">Ammonia-free glosses, bond-building treatments, and cold-pressed botanical oils safe for sensitive scalps.</p>
+              </div>
+            </li>
+            <li class="why__item">
+              <span class="why__num tabular-nums">03</span>
+              <div>
+                <h3 class="why__title">Hospital-Grade Hygiene</h3>
+                <p class="why__desc">Autoclave-sterilized shears and combs, single-use straight blades, and freshly laundered linens per guest.</p>
+              </div>
+            </li>
+            <li class="why__item">
+              <span class="why__num tabular-nums">04</span>
+              <div>
+                <h3 class="why__title">Personalized Consultation</h3>
+                <p class="why__desc">Honest assessment of hair density, curl pattern, and maintenance budget before a single snip or color mix.</p>
+              </div>
+            </li>
+            <li class="why__item">
+              <span class="why__num tabular-nums">05</span>
+              <div>
+                <h3 class="why__title">Unhurried Comfort</h3>
+                <p class="why__desc">Complimentary herbal tea, espresso, and generous appointment buffers so you never feel rushed.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Our Experts -->
+    <section class="section section--offwhite" id="experts" aria-labelledby="experts-heading">
+      <div class="container experts__layout">
+        <div class="experts__intro reveal">
+          <span class="section-header__kicker">Our Experts</span>
+          <h2 id="experts-heading">The hands behind the chair.</h2>
+          <p class="lead-text">
+            A unified team of senior hairstylists, colorists, and master barbers working side by side.
+          </p>
+          <a href="#booking" class="text-link">Reserve with any specialist &rarr;</a>
+        </div>
+
+        <div class="experts__grid">
+          <article class="expert-card reveal">
+            <div class="expert-card__media media-zoom">
+              <img
+                src="assets/images/expert-1.jpg"
+                alt="Portrait of Elena Vance, Creative Director and Master Colorist"
+                width="768"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <p class="expert-card__role">Creative Director &amp; Colorist</p>
+            <h3 class="expert-card__name">Elena Vance</h3>
+            <p class="expert-card__exp">12 years experience · Balayage &amp; Precision Cuts</p>
+            <p class="expert-card__bio">Specializes in low-maintenance dimensional color and dry-cut shaping that grows out gracefully.</p>
+            <button type="button" class="service-row__action" data-book-expert="elena">
+              Book with Elena &rarr;
+            </button>
+          </article>
+
+          <article class="expert-card reveal" style="--stagger: 1;">
+            <div class="expert-card__media media-zoom">
+              <img
+                src="assets/images/expert-2.jpg"
+                alt="Portrait of Marcus Thorne, Master Barber and Grooming Lead"
+                width="768"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <p class="expert-card__role">Master Barber &amp; Grooming Lead</p>
+            <h3 class="expert-card__name">Marcus Thorne</h3>
+            <p class="expert-card__exp">10 years experience · Scissor Cuts &amp; Beard Architecture</p>
+            <p class="expert-card__bio">Trained in classic Savile Row scissor-over-comb work, tailored fades, and hot-towel straight-razor shaves.</p>
+            <button type="button" class="service-row__action" data-book-expert="marcus">
+              Book with Marcus &rarr;
+            </button>
+          </article>
+
+          <article class="expert-card reveal" style="--stagger: 2;">
+            <div class="expert-card__media media-zoom">
+              <img
+                src="assets/images/expert-3.jpg"
+                alt="Portrait of Maya Lin, Senior Stylist and Bridal Specialist"
+                width="768"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <p class="expert-card__role">Senior Stylist &amp; Texture Specialist</p>
+            <h3 class="expert-card__name">Maya Lin</h3>
+            <p class="expert-card__exp">8 years experience · Bridal, Curls &amp; Scalp Spa</p>
+            <p class="expert-card__bio">Focused on textured and curly hair architecture, editorial bridal styling, and restorative scalp therapy.</p>
+            <button type="button" class="service-row__action" data-book-expert="maya">
+              Book with Maya &rarr;
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Salon Gallery -->
+    <section class="section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-header__kicker">Lookbook &amp; Spaces</span>
+            <h2 id="gallery-heading">Inside the studio &amp; recent work.</h2>
+          </div>
+          <p class="section-header__lead">
+            Filter by category or select any photograph to inspect it in full detail.
+          </p>
+        </div>
+
+        <div class="gallery__filters reveal" role="group" aria-label="Filter gallery images">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Work</button>
+          <button type="button" class="filter-btn" data-filter="interiors" aria-pressed="false">Interiors</button>
+          <button type="button" class="filter-btn" data-filter="women" aria-pressed="false">Women’s Styling &amp; Color</button>
+          <button type="button" class="filter-btn" data-filter="men" aria-pressed="false">Men’s Grooming</button>
+        </div>
+
+        <p class="sr-only" id="gallery-status" aria-live="polite"></p>
+
+        <div class="gallery__grid">
+          <figure class="gallery__item gallery__item--wide reveal" data-category="interiors">
+            <button type="button" class="gallery__trigger">
+              <img
+                src="assets/images/about-studio.jpg"
+                alt="Sunlit styling stations with arched oak mirrors and warm plaster walls"
+                width="960"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                data-parallax="image"
+                data-parallax-speed="0.22"
+                data-parallax-max="18"
+              >
+              <figcaption class="gallery__caption">Main styling floor · Natural daylight</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery__item reveal" data-category="women">
+            <button type="button" class="gallery__trigger">
+              <img
+                src="assets/images/women-color.jpg"
+                alt="Warm honey-caramel dimensional balayage with effortless waves"
+                width="768"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                data-parallax="image"
+                data-parallax-speed="-0.18"
+                data-parallax-max="16"
+              >
+              <figcaption class="gallery__caption">Dimensional honey balayage</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery__item reveal" data-category="men">
+            <button type="button" class="gallery__trigger">
+              <img
+                src="assets/images/men-haircut.jpg"
+                alt="Precision scissor-over-comb taper on textured dark hair"
+                width="768"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                data-parallax="image"
+                data-parallax-speed="0.18"
+                data-parallax-max="16"
+              >
+              <figcaption class="gallery__caption">Scissor-over-comb taper</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery__item reveal" data-category="women">
+            <button type="button" class="gallery__trigger">
+              <img
+                src="assets/images/hero-main.jpg"
+                alt="Stylist finishing glossy chestnut layers in daylight"
+                width="768"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                data-parallax="image"
+                data-parallax-speed="-0.18"
+                data-parallax-max="16"
+              >
+              <figcaption class="gallery__caption">Dry-cut layers &amp; gloss finish</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery__item reveal" data-category="men">
+            <button type="button" class="gallery__trigger">
+              <img
+                src="assets/images/men-beard.jpg"
+                alt="Hot towel beard sculpting and straight-razor detail"
+                width="768"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                data-parallax="image"
+                data-parallax-speed="0.18"
+                data-parallax-max="16"
+              >
+              <figcaption class="gallery__caption">Beard architecture &amp; steam ritual</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery__item gallery__item--wide reveal" data-category="interiors">
+            <button type="button" class="gallery__trigger">
+              <img
+                src="assets/images/women-spa.jpg"
+                alt="Acoustic wash sanctuary with ceramic basin and botanical apothecary"
+                width="960"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                data-parallax="image"
+                data-parallax-speed="-0.22"
+                data-parallax-max="18"
+              >
+              <figcaption class="gallery__caption">Botanical scalp &amp; wash sanctuary</figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Testimonials (Sample Content) -->
+    <section class="section section--offwhite" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-header__kicker">Sample Client Reviews</span>
+            <h2 id="testimonials-heading">Notes from the studio floor.</h2>
+          </div>
+          <p class="section-header__lead">
+            Illustrative sample testimonials demonstrating client feedback layout. Replace with verified client reviews before launch.
+          </p>
+        </div>
+
+        <div class="testimonials__grid">
+          <article class="testimonial reveal">
+            <div>
+              <p class="testimonial__rating">
+                <span class="testimonial__stars" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </span>
+                <span>5.0 / 5.0 · Sample Review</span>
+              </p>
+              <blockquote class="testimonial__quote">
+                “Elena actually listened to how little time I spend styling in the morning. Eight weeks later, the shape still falls right into place.”
+              </blockquote>
+            </div>
+            <div>
+              <p class="testimonial__author">Claire M.</p>
+              <p class="testimonial__service">Women’s Haircut &amp; Balayage</p>
+            </div>
+          </article>
+
+          <article class="testimonial reveal" style="--stagger: 1;">
+            <div>
+              <p class="testimonial__rating">
+                <span class="testimonial__stars" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </span>
+                <span>5.0 / 5.0 · Sample Review</span>
+              </p>
+              <blockquote class="testimonial__quote">
+                “Calmest grooming appointment in the city. Marcus takes his time with the scissors and the hot-towel shave feels restorative, never rushed.”
+              </blockquote>
+            </div>
+            <div>
+              <p class="testimonial__author">Daniel R.</p>
+              <p class="testimonial__service">Men’s Haircut &amp; Beard Grooming</p>
+            </div>
+          </article>
+
+          <article class="testimonial reveal" style="--stagger: 2;">
+            <div>
+              <p class="testimonial__rating">
+                <span class="testimonial__stars" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </span>
+                <span>5.0 / 5.0 · Sample Review</span>
+              </p>
+              <blockquote class="testimonial__quote">
+                “Spotless tools, quiet music, and the botanical scalp spa completely reset my hair texture before our wedding weekend.”
+              </blockquote>
+            </div>
+            <div>
+              <p class="testimonial__author">Priya S.</p>
+              <p class="testimonial__service">Botanical Hair Spa &amp; Bridal Trial</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Appointment Booking -->
+    <section class="section" id="booking" aria-labelledby="booking-heading">
+      <div class="container booking__grid">
+        <div class="booking__aside reveal">
+          <span class="section-header__kicker">Appointment Request</span>
+          <h2 id="booking-heading">Reserve your chair.</h2>
+          <p class="lead-text">
+            Select your service category, treatment, preferred specialist, and sample time slot below.
+          </p>
+          <div class="booking__policies">
+            <p><strong>Frontend Demo Notice:</strong> This booking form runs locally in your browser to demonstrate scheduling and validation. No real reservation is transmitted.</p>
+            <p><strong>Patch Testing:</strong> First-time hair color guests require a complimentary 48-hour skin sensitivity test prior to application.</p>
+            <p><strong>Rescheduling:</strong> Please allow 24 hours notice for any appointment changes.</p>
+          </div>
+        </div>
+
+        <div class="reveal" style="--stagger: 1;">
+          <form class="booking-form" id="booking-form" novalidate>
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field__label" for="booking-category">Service Category</label>
+                <select class="field__control" id="booking-category" name="category" aria-required="true" aria-describedby="error-category">
+                  <option value="women">Women’s Services</option>
+                  <option value="men" selected>Men’s Services</option>
+                </select>
+                <p class="field__error" id="error-category" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-service">Select Service</label>
+                <select class="field__control" id="booking-service" name="service" aria-required="true" aria-describedby="error-service">
+                  <option value="">Select a service</option>
+                </select>
+                <p class="field__error" id="error-service" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field__label" for="booking-expert">Preferred Professional</label>
+                <select class="field__control" id="booking-expert" name="expert">
+                  <option value="any">First Available Specialist</option>
+                  <option value="elena">Elena Vance (Creative Director &amp; Colorist)</option>
+                  <option value="marcus">Marcus Thorne (Master Barber)</option>
+                  <option value="maya">Maya Lin (Senior Texture &amp; Bridal Stylist)</option>
+                </select>
+                <p class="field__error" id="error-expert"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-date">Preferred Date</label>
+                <input class="field__control" type="date" id="booking-date" name="date" aria-required="true" aria-describedby="error-date">
+                <p class="field__error" id="error-date" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Available Sample Time Slots</span>
+              <input type="hidden" id="booking-slot" name="slot" value="">
+              <div class="time-slots" id="time-slots" role="group" aria-label="Sample appointment time slots"></div>
+              <p class="field__error" id="error-slot" role="alert"></p>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field__label" for="booking-name">Full Name</label>
+                <input class="field__control" type="text" id="booking-name" name="name" autocomplete="name" placeholder="e.g., Jordan Patel" aria-required="true" aria-describedby="error-name">
+                <p class="field__error" id="error-name" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-phone">Phone Number</label>
+                <input class="field__control" type="tel" id="booking-phone" name="phone" autocomplete="tel" placeholder="e.g., (555) 234-8910" aria-required="true" aria-describedby="error-phone">
+                <p class="field__error" id="error-phone" role="alert"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary">Confirm Demo Appointment</button>
+          </form>
+
+          <div class="booking-confirmation" id="booking-confirmation" tabindex="-1" aria-live="polite" hidden>
+            <span class="booking-confirmation__badge">Demo Reservation Recorded</span>
+            <h3>Your appointment request is ready.</h3>
+            <p class="services__note">
+              This is a frontend demonstration. In production, this summary would be sent to the salon desk.
+            </p>
+            <div class="booking-summary">
+              <div>
+                <span class="booking-summary__label">Reference</span>
+                <span class="booking-summary__val tabular-nums" id="confirm-ref"></span>
+              </div>
+              <div>
+                <span class="booking-summary__label">Guest</span>
+                <span class="booking-summary__val" id="confirm-name"></span>
+              </div>
+              <div>
+                <span class="booking-summary__label">Service</span>
+                <span class="booking-summary__val" id="confirm-service"></span>
+              </div>
+              <div>
+                <span class="booking-summary__label">Specialist</span>
+                <span class="booking-summary__val" id="confirm-expert"></span>
+              </div>
+              <div>
+                <span class="booking-summary__label">Date &amp; Time</span>
+                <span class="booking-summary__val tabular-nums" id="confirm-datetime"></span>
+              </div>
+              <div>
+                <span class="booking-summary__label">Phone</span>
+                <span class="booking-summary__val tabular-nums" id="confirm-phone"></span>
+              </div>
+            </div>
+            <div class="contact__actions">
+              <a
+                href="https://wa.me/919538367122"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+                id="confirm-whatsapp-link"
+              >
+                Open WhatsApp Chat
+              </a>
+              <button type="button" class="btn btn--secondary" id="booking-reset">Book Another Demo Appointment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Location & Contact -->
+    <section class="section section--offwhite hairline-top" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact__grid">
+        <div class="contact__details reveal">
+          <div>
+            <span class="section-header__kicker">Location &amp; Contact</span>
+            <h2 id="contact-heading">Visit the salon.</h2>
+          </div>
+
+          <div>
+            <div class="contact__block">
+              <p class="contact__label">Studio Address (Editable Placeholder)</p>
+              <p class="contact__value">418 Mercer Street, Suite 2B, Downtown District</p>
+            </div>
+            <div class="contact__block">
+              <p class="contact__label">Reception Phone</p>
+              <p class="contact__value tabular-nums"><a href="tel:+15552348910">+1 (555) 234-8910</a></p>
+            </div>
+            <div class="contact__block">
+              <p class="contact__label">Business Hours</p>
+              <p class="contact__value tabular-nums">Tue–Sat 09:00–20:00 · Sun 10:00–17:00 · Mon Closed</p>
+            </div>
+          </div>
+
+          <div class="contact__actions">
+            <a
+              href="https://wa.me/919538367122?text=Hello%20LookUp%20Salon%2C%20I%20would%20like%20to%20inquire%20about%20an%20appointment."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              WhatsApp Concierge
+            </a>
+            <a href="mailto:hello@lookupsalon.com" class="btn btn--secondary">hello@lookupsalon.com</a>
+          </div>
+        </div>
+
+        <div class="map-placeholder reveal" style="--stagger: 1;" role="region" aria-label="Salon map placeholder">
+          <div class="map-placeholder__pin">
+            <strong>LookUp Salon</strong><br>
+            <span>418 Mercer Street, Suite 2B</span>
+          </div>
+          <div class="map-placeholder__note">
+            <p><strong>Google Maps Integration Placeholder:</strong> Embed your verified Google Maps iframe or Maps JavaScript API key here prior to deployment.</p>
+            <a
+              href="https://maps.google.com/?q=418+Mercer+Street"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+            >
+              Open sample directions &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <h2 class="footer__headline">LookUp Salon</h2>
+          <p class="lead-text" style="color: var(--text-ivory-muted);">
+            Look Good &middot; Feel Great &middot; Be You. Precision cuts, dimensional color, and restorative grooming for women and men.
+          </p>
+        </div>
+
+        <div class="footer__cols">
+          <div>
+            <h3 class="footer__heading">Navigation</h3>
+            <ul class="footer__list">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#experts">Our Experts</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="#booking">Book Appointment</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer__heading">Services</h3>
+            <ul class="footer__list">
+              <li><a href="#services">Women’s Haircuts &amp; Color</a></li>
+              <li><a href="#services">Bridal &amp; Hair Spa</a></li>
+              <li><a href="#services">Men’s Haircuts &amp; Styling</a></li>
+              <li><a href="#services">Beard Grooming &amp; Shaves</a></li>
+              <li><a href="#services">Facial &amp; Scalp Care</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer__heading">Connect</h3>
+            <ul class="footer__list">
+              <li>418 Mercer Street, Suite 2B</li>
+              <li class="tabular-nums">+1 (555) 234-8910</li>
+              <li><a href="mailto:hello@lookupsalon.com">hello@lookupsalon.com</a></li>
+              <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a href="https://pinterest.com" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 LookUp Salon. All rights reserved.</p>
+        <p>Sample salon showcase · Prices &amp; testimonials are editable placeholders.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Gallery Lightbox -->
+  <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close gallery preview">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image">
+      &larr;
+    </button>
+    <div class="lightbox__content">
+      <img class="lightbox__img" id="lightbox-img" src="" alt="">
+      <div class="lightbox__bar">
+        <p id="lightbox-caption"></p>
+        <span class="tabular-nums" id="lightbox-counter" aria-live="polite"></span>
+      </div>
+    </div>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image">
+      &rarr;
+    </button>
+  </div>
+</body>
+</html>

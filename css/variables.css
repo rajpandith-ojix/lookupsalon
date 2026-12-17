@@ -1,0 +1,74 @@
+@layer reset, tokens, base, layout, components, animations, responsive;
+
+@layer tokens {
+  :root {
+    /* Approved LookUp Salon Color Palette ONLY */
+    --color-warm-ivory: #F4E5C9;
+    --color-soft-beige: #EAD6B5;
+    --color-muted-champagne: #D6B985;
+    --color-antique-gold: #B18B50;
+    --color-deep-teal: #053539;
+    --color-dark-teal: #042528;
+    --color-warm-charcoal: #292A23;
+    --color-cream: #FAF0DE;
+
+    /* Semantic Theme Mapping */
+    --bg-ivory: var(--color-warm-ivory);
+    --bg-offwhite: var(--color-soft-beige);
+    --bg-surface: var(--color-cream);
+    --bg-espresso: var(--color-dark-teal);
+    --bg-espresso-soft: var(--color-deep-teal);
+
+    --text-charcoal: var(--color-warm-charcoal);
+    --text-taupe: var(--color-deep-teal);
+    --text-ivory: var(--color-cream);
+    --text-ivory-muted: var(--color-warm-ivory);
+
+    --border-taupe: var(--color-muted-champagne);
+    --border-espresso: var(--color-deep-teal);
+
+    --accent-bronze: var(--color-deep-teal);
+    --accent-bronze-hover: var(--color-dark-teal);
+    --accent-champagne: var(--color-antique-gold);
+
+    --color-error: var(--color-dark-teal);
+    --color-error-bg: var(--color-soft-beige);
+    --color-success: var(--color-cream);
+    --color-success-bg: var(--color-deep-teal);
+
+    /* Typography — Geometric Sans matching the LookUp Salon logo */
+    --font-display: 'Jost', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans: 'Jost', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --text-hero: clamp(2.35rem, 4.4vw, 3.875rem);
+    --text-h2: clamp(1.75rem, 2.9vw, 2.625rem);
+    --text-h3: clamp(1.2rem, 1.5vw, 1.45rem);
+    --text-lead: clamp(1.0625rem, 1.2vw, 1.1875rem);
+    --text-body: 1rem;
+    --text-sm: 0.875rem;
+    --text-xs: 0.8125rem;
+
+    /* Spacing & Layout */
+    --container-max: 82.5rem;
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --space-section: clamp(4.5rem, 8vw, 7.5rem);
+    --space-section-sm: clamp(3.5rem, 6vw, 5.5rem);
+
+    /* Motion */
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-reveal: 600ms;
+    --duration-ui: 180ms;
+
+    /* Radii */
+    --radius-none: 0px;
+    --radius-sharp: 2px;
+    --radius-control: 4px;
+    --radius-pill: 9999px;
+
+    /* Z-index */
+    --z-header: 100;
+    --z-drawer: 200;
+    --z-lightbox: 300;
+    --z-skip: 400;
+  }
+}

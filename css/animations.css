@@ -1,0 +1,85 @@
+@layer animations {
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity var(--duration-reveal) var(--ease-editorial),
+      transform var(--duration-reveal) var(--ease-editorial);
+    transition-delay: calc(var(--stagger, 0) * 60ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-media {
+    overflow: hidden;
+  }
+
+  .reveal-media img:not([data-parallax]) {
+    transition: transform 800ms var(--ease-editorial);
+  }
+
+  [data-parallax="image"] {
+    will-change: transform;
+    transform: scale(1.1) translate3d(0, var(--parallax-y, 0px), 0);
+  }
+
+  [data-parallax="float"] {
+    will-change: transform;
+    transform: translate3d(0, var(--parallax-y, 0px), 0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .media-zoom:hover img:not([data-parallax]) {
+      transform: scale(1.03);
+    }
+  }
+
+  @keyframes fabricDriftPrimary {
+    0% {
+      transform: translate3d(-1.5%, 0, 0) scale(1.02);
+    }
+    100% {
+      transform: translate3d(1.5%, 0, 0) scale(1.04);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::before {
+      animation: fabricDriftPrimary 16s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    [data-parallax="image"],
+    [data-parallax="float"] {
+      transform: none !important;
+      will-change: auto;
+    }
+
+    .salon-preloader.is-opening .preloader-door--left,
+    .salon-preloader.is-opening .preloader-door--right {
+      transform: none;
+    }
+  }
+}
