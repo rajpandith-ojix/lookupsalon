@@ -1,5 +1,4 @@
 import { SERVICE_CATALOG } from './services.js';
-import { ENV, loadEnvConfig } from './env.js';
 
 const BASE_SLOTS = [
   '09:30',
@@ -239,10 +238,7 @@ export function initBooking() {
     }, 350);
   });
 
-  let envConfig = { ...ENV };
-  loadEnvConfig().then((cfg) => {
-    envConfig = cfg;
-  });
+  const WHATSAPP_NUMBER = '919538383525';
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -264,26 +260,19 @@ export function initBooking() {
     const categoryText = categorySelect.options[categorySelect.selectedIndex]?.text || '';
     const serviceText = serviceSelect.options[serviceSelect.selectedIndex]?.text || '';
     const expertText = expertSelect.options[expertSelect.selectedIndex]?.text || 'First Available Expert';
-    const refCode = `LKP-${Math.floor(100000 + Math.random() * 900000)}`;
     const dateTimeText = `${formatDateDisplay(dateInput.value)} at ${selectedSlotInput.value}`;
     const guestName = nameInput.value.trim();
     const guestPhone = phoneInput.value.trim();
 
-    document.getElementById('confirm-ref').textContent = refCode;
     document.getElementById('confirm-name').textContent = guestName;
     document.getElementById('confirm-service').textContent = serviceText;
     document.getElementById('confirm-expert').textContent = expertText;
     document.getElementById('confirm-datetime').textContent = dateTimeText;
     document.getElementById('confirm-phone').textContent = guestPhone;
 
-    const rawDigits = String(envConfig.WHATSAPP_NUMBER || ENV.WHATSAPP_NUMBER).replace(/\D/g, '');
-    const countryCode = String(envConfig.WHATSAPP_COUNTRY_CODE || ENV.WHATSAPP_COUNTRY_CODE).replace(/\D/g, '');
-    const fullNumber = rawDigits.length === 10 && countryCode ? `${countryCode}${rawDigits}` : rawDigits;
-
     const message = [
       'Hello LookUp Salon, I would like to book an appointment:',
       '',
-      `Reference: ${refCode}`,
       `Guest Name: ${guestName}`,
       `Phone: ${guestPhone}`,
       `Category: ${categoryText}`,
@@ -292,7 +281,7 @@ export function initBooking() {
       `Date & Time: ${dateTimeText}`,
     ].join('\n');
 
-    const whatsappUrl = `https://wa.me/${fullNumber}?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     const whatsappBtn = document.getElementById('confirm-whatsapp-link');
     if (whatsappBtn) {
       whatsappBtn.href = whatsappUrl;

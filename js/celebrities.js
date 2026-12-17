@@ -299,13 +299,12 @@ export function initCelebrityShowcase(lenis) {
 
       if (lenis) {
         lenis.scrollTo(targetY, {
-          duration: 0.9,
+          duration: 0.7,
           easing: (t) => 1 - Math.pow(1 - t, 4),
-          lock: true,
           onComplete: () => {
             window.setTimeout(() => {
               isTransitioning = false;
-            }, 90);
+            }, 60);
           },
         });
       } else {
@@ -328,7 +327,7 @@ export function initCelebrityShowcase(lenis) {
         event.preventDefault();
         if (activeGuest === 0) {
           const now = Date.now();
-          if (now - lastWheelTime < 280) return;
+          if (now - lastWheelTime < 220) return;
           lastWheelTime = now;
           guestOneScrollCount += 1;
           if (guestOneScrollCount < 2) {
@@ -385,67 +384,32 @@ export function initCelebrityShowcase(lenis) {
     };
   });
 
-  // Mobile Overlapping Stacked Guest Scroll Animation (<= 900px)
+  // Mobile Sticky Overlapping Guest Scroll Depth (<= 900px, zero scroll-trapping)
   mm.add('(max-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
     const total = slides.length;
-
-    slides.forEach((slide, i) => {
-      gsapLib.set(slide, {
-        yPercent: i === 0 ? 0 : 100,
-        scale: 1,
-        opacity: 1,
-        filter: 'blur(0px)',
-        zIndex: 10 + i,
-      });
-    });
-
-    const mobileTl = gsapLib.timeline({
-      scrollTrigger: {
-        trigger: section,
-        pin: stage,
-        scrub: 0.55,
-        start: 'top top',
-        end: () => `+=${(total - 1) * window.innerHeight * 0.85}`,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          if (!counterEl) return;
-          const idx = Math.min(total - 1, Math.max(0, Math.round(self.progress * (total - 1))));
-          counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-        },
-      },
-    });
+    const triggers = [];
 
     for (let i = 0; i < total - 1; i++) {
       const currSlide = slides[i];
       const nextSlide = slides[i + 1];
 
-      // Previous guest stays behind as a receding background layer
-      mobileTl.to(
-        currSlide,
-        {
-          scale: 0.92,
-          opacity: 0.5,
-          filter: 'blur(3px)',
-          duration: 0.9,
-          ease: 'power2.out',
+      const tween = gsapLib.to(currSlide, {
+        scale: 0.94,
+        opacity: 0.65,
+        filter: 'blur(2px)',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: nextSlide,
+          start: 'top bottom',
+          end: 'top 5rem',
+          scrub: true,
         },
-        i
-      );
-
-      // Next guest enters from below (translateY 100% -> 0%) and overlaps previous guest
-      mobileTl.to(
-        nextSlide,
-        {
-          yPercent: 0,
-          duration: 0.9,
-          ease: 'power2.out',
-        },
-        i
-      );
+      });
+      if (tween.scrollTrigger) triggers.push(tween.scrollTrigger);
     }
 
     return () => {
+      triggers.forEach((t) => t.kill());
       slides.forEach((slide) => {
         gsapLib.set(slide, { clearProps: 'all' });
       });

@@ -172,14 +172,6 @@
     box-shadow:
       0 18px 44px rgba(4, 37, 40, 0.28),
       0 2px 8px rgba(41, 42, 35, 0.14);
-    transition:
-      opacity 0.55s var(--ease-editorial),
-      transform 0.55s var(--ease-editorial);
-  }
-
-  .salon-preloader.is-opening .preloader-signboard {
-    opacity: 0;
-    transform: scale(0.95);
   }
 
   .preloader-signboard__logo {
@@ -194,6 +186,11 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--color-deep-teal);
+    transition: opacity 0.3s var(--ease-editorial);
+  }
+
+  .salon-preloader.is-opening .preloader-signboard__status {
+    opacity: 0;
   }
 
   /* Buttons & Interactive Links */
@@ -341,6 +338,11 @@
     align-items: center;
     gap: 0.75rem;
     min-height: 2.75rem;
+  }
+
+  body.is-preloader-active .brand-mark__img {
+    opacity: 0;
+    visibility: hidden;
   }
 
   .brand-mark__img {
@@ -1024,7 +1026,9 @@
 
   .experts__grid {
     display: flex;
-    gap: 1.75rem;
+    gap: 0.875rem;
+    width: 100%;
+    min-width: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -1044,14 +1048,15 @@
   }
 
   .expert-card {
-    flex: 0 0 88%;
-    scroll-snap-align: center;
+    flex: 0 0 calc((100% - 1.25rem) / 2.18);
+    scroll-snap-align: start;
   }
 
   .expert-card__media {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 4.2;
+    max-height: 19rem;
     background-color: var(--bg-ivory);
-    margin-block-end: 1rem;
+    margin-block-end: 0.75rem;
     overflow: hidden;
   }
 
@@ -1481,34 +1486,36 @@
     gap: 0.875rem;
   }
 
-  .map-placeholder {
-    min-height: 22rem;
-    background-color: var(--bg-ivory);
-    border: 1px solid var(--border-taupe);
-    padding: 2rem;
+  .map-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    background-image:
-      linear-gradient(to right, var(--border-taupe) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--border-taupe) 1px, transparent 1px);
-    background-size: 3rem 3rem;
-  }
-
-  .map-placeholder__pin {
-    align-self: flex-start;
-    background-color: var(--bg-espresso);
-    color: var(--text-ivory);
-    padding: 0.875rem 1.25rem;
-    border-radius: var(--radius-control);
-  }
-
-  .map-placeholder__note {
-    background-color: var(--bg-ivory);
     border: 1px solid var(--border-taupe);
-    padding: 1rem 1.25rem;
-    max-width: 34ch;
-    font-size: var(--text-sm);
+    background-color: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .map-card__frame {
+    width: 100%;
+    min-height: 20rem;
+    flex: 1;
+    border: 0;
+    filter: sepia(0.45) saturate(0.72) hue-rotate(-8deg) contrast(0.96) brightness(0.97);
+    transition: filter var(--duration-ui) var(--ease-editorial);
+  }
+
+  .map-card__frame:hover {
+    filter: sepia(0.32) saturate(0.82) hue-rotate(-6deg) contrast(0.98) brightness(0.99);
+  }
+
+  .map-card__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.125rem 1.25rem;
+    border-block-start: 1px solid var(--border-taupe);
+    background-color: var(--bg-ivory);
   }
 
   /* 11. Footer */
