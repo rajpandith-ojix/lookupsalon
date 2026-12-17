@@ -272,107 +272,21 @@ export function initCelebrityShowcase(lenis) {
 
     const st = tl.scrollTrigger;
 
-    // Snap cleanly onto Guest 1 when scrolling down from Hero into #celebrity-showcase
-    const entryTrigger = ScrollTriggerLib.create({
-      trigger: section,
-      start: 'top 75%',
-      end: 'top top',
-      onEnter: () => {
-        if (!isTransitioning && window.scrollY < st.start - 10) {
-          goToGuest(0);
-        }
-      },
-    });
-
-    function goToGuest(targetIndex) {
-      if (!st) return;
-      const clamped = Math.max(0, Math.min(total - 1, targetIndex));
-      const targetY = st.start + (st.end - st.start) * (clamped / (total - 1));
-
-      isTransitioning = true;
-      updateHud(clamped);
-
-      if (unlockTimer) window.clearTimeout(unlockTimer);
-      unlockTimer = window.setTimeout(() => {
-        isTransitioning = false;
-      }, 1050);
-
+    const onPipClick = (event) => {
+      const pip = event.target.closest('[data-guest-index]');
+      if (!pip || !st) return;
+      const targetIndex = Math.max(0, Math.min(total - 1, Number(pip.dataset.guestIndex)));
+      const targetY = st.start + (st.end - st.start) * (targetIndex / (total - 1));
       if (lenis) {
-        lenis.scrollTo(targetY, {
-          duration: 0.7,
-          easing: (t) => 1 - Math.pow(1 - t, 4),
-          onComplete: () => {
-            window.setTimeout(() => {
-              isTransitioning = false;
-            }, 60);
-          },
-        });
+        lenis.scrollTo(targetY, { duration: 0.8 });
       } else {
         window.scrollTo({ top: targetY, behavior: 'smooth' });
       }
-    }
-
-    const onWheel = (event) => {
-      if (!st || !st.isActive) return;
-
-      const dy = event.deltaY;
-      if (Math.abs(dy) < 6) return;
-
-      if (isTransitioning) {
-        event.preventDefault();
-        return;
-      }
-
-      if (dy > 0 && activeGuest < total - 1) {
-        event.preventDefault();
-        if (activeGuest === 0) {
-          const now = Date.now();
-          if (now - lastWheelTime < 220) return;
-          lastWheelTime = now;
-          guestOneScrollCount += 1;
-          if (guestOneScrollCount < 2) {
-            return;
-          }
-          guestOneScrollCount = 0;
-        }
-        goToGuest(activeGuest + 1);
-      } else if (dy < 0 && activeGuest > 0) {
-        event.preventDefault();
-        goToGuest(activeGuest - 1);
-      }
-      // At first guest scrolling up or last guest scrolling down: allow natural Lenis page scroll
     };
 
-    const onKeyDown = (event) => {
-      if (!st || !st.isActive) return;
-      if (event.key === 'ArrowDown' || event.key === 'PageDown') {
-        if (activeGuest < total - 1) {
-          event.preventDefault();
-          if (!isTransitioning) goToGuest(activeGuest + 1);
-        }
-      } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
-        if (activeGuest > 0) {
-          event.preventDefault();
-          if (!isTransitioning) goToGuest(activeGuest - 1);
-        }
-      }
-    };
-
-    const onPipClick = (event) => {
-      const pip = event.target.closest('[data-guest-index]');
-      if (!pip) return;
-      goToGuest(Number(pip.dataset.guestIndex));
-    };
-
-    window.addEventListener('wheel', onWheel, { passive: false });
-    window.addEventListener('keydown', onKeyDown);
     rail?.addEventListener('click', onPipClick);
 
     return () => {
-      entryTrigger.kill();
-      if (unlockTimer) window.clearTimeout(unlockTimer);
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('keydown', onKeyDown);
       rail?.removeEventListener('click', onPipClick);
       slides.forEach((slide) => {
         gsapLib.set(slide, { clearProps: 'all' });
@@ -384,32 +298,60 @@ export function initCelebrityShowcase(lenis) {
     };
   });
 
-  // Mobile Sticky Overlapping Guest Scroll Depth (<= 900px, zero scroll-trapping)
+  // Mobile Overlapping Guest Scroll Animation (<= 900px, pure scrubbed pin, zero scroll lock)
   mm.add('(max-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
     const total = slides.length;
-    const triggers = [];
+
+    slides.forEach((slide, i) => {
+      gsapLib.set(slide, {
+        yPercent: i === 0 ? 0 : 100,
+        scale: 1,
+        opacity: 1,
+        filter: 'blur(0px)',
+        zIndex: 10 + i,
+      });
+    });
+
+    const mobileTl = gsapLib.timeline({
+      scrollTrigger: {
+        trigger: section,
+        pin: stage,
+        scrub: true,
+        start: 'top top',
+        end: () => `+=${(total - 1) * window.innerHeight * 0.85}`,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    });
 
     for (let i = 0; i < total - 1; i++) {
       const currSlide = slides[i];
       const nextSlide = slides[i + 1];
 
-      const tween = gsapLib.to(currSlide, {
-        scale: 0.94,
-        opacity: 0.65,
-        filter: 'blur(2px)',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: nextSlide,
-          start: 'top bottom',
-          end: 'top 5rem',
-          scrub: true,
+      mobileTl.to(
+        currSlide,
+        {
+          scale: 0.94,
+          opacity: 0.55,
+          filter: 'blur(2px)',
+          duration: 1,
+          ease: 'none',
         },
-      });
-      if (tween.scrollTrigger) triggers.push(tween.scrollTrigger);
+        i
+      );
+
+      mobileTl.to(
+        nextSlide,
+        {
+          yPercent: 0,
+          duration: 1,
+          ease: 'none',
+        },
+        i
+      );
     }
 
     return () => {
-      triggers.forEach((t) => t.kill());
       slides.forEach((slide) => {
         gsapLib.set(slide, { clearProps: 'all' });
       });

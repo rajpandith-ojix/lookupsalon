@@ -82,22 +82,21 @@
       padding-block: 3.5rem 4.25rem;
     }
 
-    /* Mobile Sticky Overlapping Celebrity Panels (100% native touch scroll, zero trap) */
+    /* Mobile GSAP ScrollTrigger Overlapping Celebrity Panels */
     .celebrity-stage {
       position: relative;
       width: 100%;
-      height: auto;
-      min-height: 0;
-      overflow: visible;
+      height: 100dvh;
+      min-height: 36rem;
+      overflow: hidden;
     }
 
     .celebrity-slide {
-      position: sticky;
-      inset-block-start: 4.75rem;
-      height: calc(100dvh - 4.75rem);
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
-      padding-block: 1.5rem 2rem;
+      padding-block: 5.25rem 2rem;
       border-block-start: 1px solid var(--border-taupe);
       background-color: var(--color-warm-ivory);
       box-shadow: 0 -18px 42px rgba(4, 37, 40, 0.16);
@@ -240,7 +239,13 @@
     }
 
     .gallery__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .gallery__item--wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
     }
 
     .form-grid-2 {
