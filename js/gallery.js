@@ -13,25 +13,6 @@ export function initGallery() {
 
   if (!items.length) return;
 
-  // Pin #gallery at its bottom so #testimonials overlaps smoothly over it on scroll
-  if (
-    window.gsap &&
-    window.ScrollTrigger &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    window.gsap.registerPlugin(window.ScrollTrigger);
-    const galleryEl = document.getElementById('gallery');
-    if (galleryEl) {
-      window.ScrollTrigger.create({
-        trigger: galleryEl,
-        start: 'bottom bottom',
-        pin: true,
-        pinSpacing: false,
-        invalidateOnRefresh: true,
-      });
-    }
-  }
-
   let currentFilter = 'all';
   let visibleItems = [...items];
   let currentIndex = 0;
