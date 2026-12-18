@@ -152,6 +152,27 @@ export function initServices() {
     men: document.getElementById('panel-men'),
   };
 
+  const animatePanelRows = (panel) => {
+    if (!panel || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rows = panel.querySelectorAll('.service-row');
+    if (!rows.length) return;
+
+    if (window.gsap) {
+      window.gsap.fromTo(
+        rows,
+        { autoAlpha: 0, y: 18 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.52,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility',
+        }
+      );
+    }
+  };
+
   const activateTab = (targetTab, shouldFocus = false) => {
     const selectedCategory = targetTab.dataset.category;
     tabs.forEach((tab) => {
@@ -161,11 +182,37 @@ export function initServices() {
     });
 
     Object.entries(panels).forEach(([key, panel]) => {
-      if (panel) panel.hidden = key !== selectedCategory;
+      if (!panel) return;
+      const isMatch = key === selectedCategory;
+      panel.hidden = !isMatch;
+      if (isMatch) {
+        panel.classList.remove('is-entering');
+        void panel.offsetWidth;
+        panel.classList.add('is-entering');
+        animatePanelRows(panel);
+      }
     });
 
     if (shouldFocus) targetTab.focus();
   };
+
+  // Trigger menu reveal animation when scrolling into #services
+  const servicesSectionEl = document.getElementById('services');
+  if (servicesSectionEl && 'IntersectionObserver' in window) {
+    const menuObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const activePanel = Object.values(panels).find((p) => p && !p.hidden);
+            if (activePanel) animatePanelRows(activePanel);
+            menuObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    menuObserver.observe(servicesSectionEl);
+  }
 
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => activateTab(tab));

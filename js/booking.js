@@ -41,6 +41,39 @@ export function initBooking() {
 
   if (!form || !categorySelect || !serviceSelect || !dateInput || !slotsContainer) return;
 
+  // Interactive scroll-scrubbed ATM dispensing emergence from behind #testimonials
+  if (
+    window.gsap &&
+    window.ScrollTrigger &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    window.gsap.fromTo(
+      form,
+      {
+        yPercent: -38,
+        rotateX: 10,
+        scale: 0.94,
+        opacity: 0.85,
+        transformOrigin: 'top center',
+      },
+      {
+        yPercent: 0,
+        rotateX: 0,
+        scale: 1,
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#booking',
+          start: 'top 88%',
+          end: 'top 25%',
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      }
+    );
+  }
+
   // Set minimum date to today and default to next open day
   const today = new Date();
   const toIso = (d) =>

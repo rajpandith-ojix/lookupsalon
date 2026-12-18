@@ -148,7 +148,7 @@ export function initCelebrityShowcase(lenis) {
 
       if (i === 0) {
         gsapLib.set(slide, { autoAlpha: 1, zIndex: 10 });
-        gsapLib.set(media, { scale: 1, xPercent: 0, yPercent: 0, z: 0, opacity: 1, filter: 'blur(0px)' });
+        gsapLib.set(media, { scale: 1, xPercent: 0, yPercent: 0, z: 0, opacity: 1 });
         gsapLib.set([label, name, desc], { autoAlpha: 1, y: 0 });
       } else {
         gsapLib.set(slide, { autoAlpha: 0, zIndex: 10 + i });
@@ -158,7 +158,6 @@ export function initCelebrityShowcase(lenis) {
           yPercent: 28,
           z: 40,
           opacity: 1,
-          filter: 'blur(0px)',
         });
         gsapLib.set([label, name, desc], { autoAlpha: 0, y: 32 });
       }
@@ -168,10 +167,9 @@ export function initCelebrityShowcase(lenis) {
       scrollTrigger: {
         trigger: section,
         pin: stage,
-        scrub: 0.65,
+        scrub: true,
         start: 'top top',
         end: () => `+=${(total - 1) * window.innerHeight}`,
-        anticipatePin: 1,
         invalidateOnRefresh: true,
         onEnter: () => {
           guestOneScrollCount = 0;
@@ -225,7 +223,6 @@ export function initCelebrityShowcase(lenis) {
           z: -220,
           xPercent: recedeX,
           opacity: 0.28,
-          filter: 'blur(7px)',
           duration: 0.85,
           ease: 'power2.inOut',
         },
@@ -251,7 +248,6 @@ export function initCelebrityShowcase(lenis) {
           xPercent: 0,
           yPercent: 0,
           z: 0,
-          filter: 'blur(0px)',
           duration: 0.88,
           ease: 'power3.out',
         },
@@ -307,7 +303,6 @@ export function initCelebrityShowcase(lenis) {
         yPercent: i === 0 ? 0 : 100,
         scale: 1,
         opacity: 1,
-        filter: 'blur(0px)',
         zIndex: 10 + i,
       });
     });
@@ -319,7 +314,6 @@ export function initCelebrityShowcase(lenis) {
         scrub: true,
         start: 'top top',
         end: () => `+=${(total - 1) * window.innerHeight * 0.85}`,
-        anticipatePin: 1,
         invalidateOnRefresh: true,
       },
     });
@@ -333,7 +327,6 @@ export function initCelebrityShowcase(lenis) {
         {
           scale: 0.94,
           opacity: 0.55,
-          filter: 'blur(2px)',
           duration: 1,
           ease: 'none',
         },

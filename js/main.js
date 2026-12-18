@@ -117,11 +117,23 @@ function initSmoothScroll() {
   const gsapLib = window.gsap;
   const ScrollTriggerLib = window.ScrollTrigger;
 
-  if (prefersReducedMotion || !LenisLib) return null;
+  if (prefersReducedMotion || !LenisLib) {
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const targetId = link.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+      event.preventDefault();
+      targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+    return null;
+  }
 
   const lenis = new LenisLib({
-    duration: 1.15,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    duration: 0.9,
+    lerp: 0.1,
     smoothWheel: true,
   });
 
@@ -140,7 +152,6 @@ function initSmoothScroll() {
     window.requestAnimationFrame(raf);
   }
 
-  // Route in-page anchor links through Lenis
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
@@ -267,6 +278,33 @@ function initTestimonialsCarousel() {
   track.addEventListener('touchend', scheduleResume, { passive: true });
   track.addEventListener('mouseenter', stopAuto);
   track.addEventListener('mouseleave', scheduleResume);
+
+  const prevBtn = document.getElementById('testimonials-prev');
+  const nextBtn = document.getElementById('testimonials-next');
+
+  const stepPrev = () => {
+    const firstCard = cards[0];
+    if (!firstCard) return;
+    const stepWidth = firstCard.getBoundingClientRect().width + 24;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (maxScroll <= 4) return;
+
+    if (track.scrollLeft <= 8) {
+      track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+    } else {
+      track.scrollTo({ left: Math.max(0, track.scrollLeft - stepWidth), behavior: 'smooth' });
+    }
+  };
+
+  prevBtn?.addEventListener('click', () => {
+    stepPrev();
+    scheduleResume();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    stepNext();
+    scheduleResume();
+  });
 
   startAuto();
 }
