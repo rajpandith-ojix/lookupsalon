@@ -41,37 +41,65 @@ export function initBooking() {
 
   if (!form || !categorySelect || !serviceSelect || !dateInput || !slotsContainer) return;
 
-  // Interactive scroll-scrubbed ATM dispensing emergence from behind #testimonials
+  // Interactive scroll-scrubbed emergence from behind #testimonials (desktop)
+  // and subtle recess of .booking__aside as the form glides over it (mobile)
   if (
     window.gsap &&
     window.ScrollTrigger &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ) {
     window.gsap.registerPlugin(window.ScrollTrigger);
-    window.gsap.fromTo(
-      form,
-      {
-        yPercent: -38,
-        rotateX: 10,
-        scale: 0.94,
-        opacity: 0.85,
-        transformOrigin: 'top center',
-      },
-      {
-        yPercent: 0,
-        rotateX: 0,
-        scale: 1,
-        opacity: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#booking',
-          start: 'top 88%',
-          end: 'top 25%',
-          scrub: true,
-          invalidateOnRefresh: true,
+    const mm = window.gsap.matchMedia();
+
+    mm.add('(min-width: 901px)', () => {
+      window.gsap.fromTo(
+        form,
+        {
+          yPercent: -38,
+          rotateX: 10,
+          scale: 0.94,
+          opacity: 0.85,
+          transformOrigin: 'top center',
         },
-      }
-    );
+        {
+          yPercent: 0,
+          rotateX: 0,
+          scale: 1,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#booking',
+            start: 'top 88%',
+            end: 'top 25%',
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
+
+    mm.add('(max-width: 900px)', () => {
+      const aside = document.querySelector('.booking__aside');
+      const dispenser = document.querySelector('.booking__dispenser');
+      if (!aside || !dispenser) return;
+
+      window.gsap.fromTo(
+        aside,
+        { scale: 1, opacity: 1, transformOrigin: 'top center' },
+        {
+          scale: 0.97,
+          opacity: 0.35,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: dispenser,
+            start: 'top 85%',
+            end: 'top 25%',
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
   }
 
   // Set minimum date to today and default to next open day
