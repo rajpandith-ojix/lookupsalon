@@ -1,4 +1,5 @@
 @layer responsive {
+
   /* 1280px & 1024px Laptop / Tablet Landscape */
   @media (max-width: 1100px) {
     .experts__layout {
@@ -25,6 +26,7 @@
 
   /* 1024px Collapse Desktop Nav -> Mobile Drawer + Compact Book CTA */
   @media (max-width: 1050px) {
+
     .site-nav,
     .header-actions__desktop {
       display: none;
@@ -32,6 +34,12 @@
 
     .header-actions__mobile {
       display: flex;
+    }
+
+    .header-actions__mobile .btn--sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.75rem;
+      min-height: 2rem;
     }
   }
 
@@ -57,15 +65,15 @@
     }
 
     .testimonial {
-      flex: 0 0 86%;
+      flex: 0 0 calc((100% - 1.5rem) / 1.1);
     }
 
     /* Mobile GSAP ScrollTrigger Overlapping Celebrity Panels */
     .celebrity-stage {
       position: relative;
       width: 100%;
-      height: 100dvh;
-      min-height: 36rem;
+      height: calc(100dvh - 4.75rem);
+      min-height: 0;
       overflow: hidden;
     }
 
@@ -74,7 +82,7 @@
       inset: 0;
       display: flex;
       align-items: center;
-      padding-block: 5.25rem 2rem;
+      padding-block: 1.25rem;
       border-block-start: 1px solid var(--border-taupe);
       background-color: var(--color-warm-ivory);
       box-shadow: 0 -18px 42px rgba(4, 37, 40, 0.16);
@@ -82,10 +90,24 @@
       pointer-events: auto;
     }
 
-    .celebrity-slide:nth-child(1) { z-index: 1; }
-    .celebrity-slide:nth-child(2) { z-index: 2; background-color: var(--color-soft-beige); }
-    .celebrity-slide:nth-child(3) { z-index: 3; background-color: var(--color-cream); }
-    .celebrity-slide:nth-child(4) { z-index: 4; background-color: var(--color-warm-ivory); }
+    .celebrity-slide:nth-child(1) {
+      z-index: 1;
+    }
+
+    .celebrity-slide:nth-child(2) {
+      z-index: 2;
+      background-color: var(--color-soft-beige);
+    }
+
+    .celebrity-slide:nth-child(3) {
+      z-index: 3;
+      background-color: var(--color-cream);
+    }
+
+    .celebrity-slide:nth-child(4) {
+      z-index: 4;
+      background-color: var(--color-warm-ivory);
+    }
 
     .celebrity-slide__grid {
       grid-template-columns: 1fr;
@@ -101,7 +123,7 @@
     }
 
     .celebrity-slide__media {
-      max-height: 48dvh;
+      max-height: 52dvh;
       width: 100%;
       border-radius: var(--radius-sharp);
     }
@@ -130,7 +152,7 @@
       .celebrity-slide {
         position: static;
         height: auto;
-        padding-block: 2rem;
+        padding-block: 1.25rem;
         box-shadow: none;
       }
     }
@@ -139,17 +161,16 @@
   /* 768px Tablet Portrait */
   @media (max-width: 768px) {
     .hero-carousel {
-      min-height: clamp(32rem, 74dvh, 42rem);
+      height: calc(100svh - 4.75rem);
+      min-height: calc(100svh - 4.75rem);
       justify-content: flex-end;
     }
 
     .hero__scrim {
-      background: linear-gradient(
-        to top,
-        rgba(4, 37, 40, 0.92) 0%,
-        rgba(5, 53, 57, 0.72) 55%,
-        rgba(4, 37, 40, 0.3) 100%
-      );
+      background: linear-gradient(to top,
+          rgba(4, 37, 40, 0.92) 0%,
+          rgba(5, 53, 57, 0.72) 55%,
+          rgba(4, 37, 40, 0.3) 100%);
     }
 
     .hero__inner {
@@ -261,7 +282,7 @@
       gap: 1.75rem 1.25rem;
     }
 
-    .footer__cols > div:last-child {
+    .footer__cols>div:last-child {
       grid-column: 1 / -1;
     }
 

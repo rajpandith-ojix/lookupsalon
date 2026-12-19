@@ -147,7 +147,6 @@
     <div class="mobile-drawer__panel">
       <div>
         <div class="mobile-drawer__top">
-          <span class="brand-mark__name">LookUp Salon</span>
           <button type="button" class="mobile-drawer__close" id="drawer-close" aria-label="Close navigation menu">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
@@ -253,8 +252,8 @@
       <div class="container about__grid">
         <div class="about__media reveal reveal-media media-zoom">
           <img src="assets/images/real-salon-2.webp" alt="LookUp Salon reception desk and main styling studio"
-            width="1237" height="1271" loading="lazy" decoding="async" data-parallax="image" data-parallax-speed="0.28"
-            data-parallax-max="22">
+            width="1237" height="1271" loading="lazy" decoding="async" data-parallax="image" data-parallax-speed="-0.38"
+            data-parallax-max="70">
         </div>
 
         <div class="about__content reveal" style="--stagger: 1;">
@@ -347,7 +346,7 @@
             </p>
           </div>
 
-          <ol class="why__list reveal" style="--stagger: 1;">
+          <ol class="why__list">
             <li class="why__item">
               <span class="why__num tabular-nums">01</span>
               <div>
@@ -454,8 +453,9 @@
       </div>
     </section>
 
-    <!-- 7. Salon Gallery -->
-    <section class="section" id="gallery" aria-labelledby="gallery-heading">
+    <div class="gallery-parallax-wrap">
+      <!-- 7. Salon Gallery -->
+      <section class="section" id="gallery" aria-labelledby="gallery-heading">
       <div class="container">
         <div class="section-header reveal">
           <div>
@@ -550,8 +550,8 @@
           </p>
         </div>
 
-        <div class="testimonials__grid">
-          <article class="testimonial reveal">
+        <div class="testimonials__grid reveal">
+          <article class="testimonial">
             <div>
               <p class="testimonial__rating">
                 <span class="testimonial__stars" aria-hidden="true">
@@ -593,7 +593,7 @@
             </div>
           </article>
 
-          <article class="testimonial reveal" style="--stagger: 1;">
+          <article class="testimonial">
             <div>
               <p class="testimonial__rating">
                 <span class="testimonial__stars" aria-hidden="true">
@@ -635,7 +635,7 @@
             </div>
           </article>
 
-          <article class="testimonial reveal" style="--stagger: 2;">
+          <article class="testimonial">
             <div>
               <p class="testimonial__rating">
                 <span class="testimonial__stars" aria-hidden="true">
@@ -685,6 +685,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- 9. Appointment Booking -->
     <section class="section" id="booking" aria-labelledby="booking-heading">

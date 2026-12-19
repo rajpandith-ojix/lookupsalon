@@ -98,12 +98,10 @@
     inset: 0;
     border: 2px solid rgba(214, 185, 133, 0.78);
     box-shadow: inset 0 0 0 1px rgba(250, 240, 222, 0.55);
-    background: linear-gradient(
-      135deg,
-      rgba(250, 240, 222, 0.34) 0%,
-      rgba(234, 214, 181, 0.2) 46%,
-      rgba(214, 185, 133, 0.28) 100%
-    );
+    background: linear-gradient(135deg,
+        rgba(250, 240, 222, 0.34) 0%,
+        rgba(234, 214, 181, 0.2) 46%,
+        rgba(214, 185, 133, 0.28) 100%);
     backdrop-filter: blur(16px) saturate(1.12);
     -webkit-backdrop-filter: blur(16px) saturate(1.12);
     overflow: hidden;
@@ -112,13 +110,11 @@
   .preloader-door__reflection {
     position: absolute;
     inset: -20%;
-    background: linear-gradient(
-      115deg,
-      transparent 28%,
-      rgba(250, 240, 222, 0.28) 42%,
-      rgba(244, 229, 201, 0.08) 54%,
-      transparent 68%
-    );
+    background: linear-gradient(115deg,
+        transparent 28%,
+        rgba(250, 240, 222, 0.28) 42%,
+        rgba(244, 229, 201, 0.08) 54%,
+        transparent 68%);
     transition: transform 1.75s var(--ease-editorial);
   }
 
@@ -137,13 +133,11 @@
     height: clamp(5.5rem, 14vh, 8.5rem);
     transform: translateY(-50%);
     border-radius: var(--radius-pill);
-    background: linear-gradient(
-      180deg,
-      var(--color-muted-champagne) 0%,
-      var(--color-cream) 28%,
-      var(--color-antique-gold) 70%,
-      var(--color-warm-charcoal) 100%
-    );
+    background: linear-gradient(180deg,
+        var(--color-muted-champagne) 0%,
+        var(--color-cream) 28%,
+        var(--color-antique-gold) 70%,
+        var(--color-warm-charcoal) 100%);
     box-shadow: 0 4px 12px rgba(4, 37, 40, 0.35);
   }
 
@@ -438,31 +432,43 @@
 
   .mobile-drawer {
     position: fixed;
-    inset: 0;
+    inset: var(--drawer-top, 4.75rem) 0 0 0;
     z-index: var(--z-drawer);
     display: flex;
     justify-content: flex-end;
     background-color: rgba(4, 37, 40, 0.48);
+    opacity: 0;
+    transition: opacity 280ms var(--ease-editorial);
+  }
+
+  .mobile-drawer.is-open {
+    opacity: 1;
   }
 
   .mobile-drawer__panel {
     width: min(22rem, 100%);
-    height: 100dvh;
+    height: calc(100dvh - var(--drawer-top, 4.75rem));
     background-color: var(--bg-ivory);
-    padding: 1.5rem var(--gutter) 2rem;
+    padding: 1rem var(--gutter) 2rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow-y: auto;
     border-inline-start: 1px solid var(--border-taupe);
+    transform: translate3d(100%, 0, 0);
+    transition: transform 340ms var(--ease-editorial);
+    will-change: transform;
+  }
+
+  .mobile-drawer.is-open .mobile-drawer__panel {
+    transform: translate3d(0, 0, 0);
   }
 
   .mobile-drawer__top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-block-end: 1rem;
-    border-block-end: 1px solid var(--border-taupe);
+    justify-content: flex-end;
+    padding-block-end: 0.25rem;
   }
 
   .mobile-drawer__close {
@@ -478,7 +484,7 @@
   .mobile-drawer__nav {
     display: flex;
     flex-direction: column;
-    padding-block: 1.5rem;
+    padding-block: 0.75rem 1.5rem;
   }
 
   .mobile-drawer__link {
@@ -511,7 +517,8 @@
 
   .hero-carousel {
     position: relative;
-    min-height: clamp(34rem, 78dvh, 52rem);
+    height: calc(100svh - 4.75rem);
+    min-height: calc(100svh - 4.75rem);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -630,6 +637,7 @@
   /* 2.5 Scroll-Driven Celebrity Editorial Showcase */
   .celebrity-showcase {
     position: relative;
+    scroll-margin-top: 5rem;
     background-color: var(--color-warm-ivory);
     border-block-end: 1px solid var(--border-taupe);
   }
@@ -642,12 +650,10 @@
     overflow: hidden;
     perspective: 1400px;
     perspective-origin: 50% 50%;
-    background: radial-gradient(
-      circle at 60% 45%,
-      var(--color-cream) 0%,
-      var(--color-warm-ivory) 58%,
-      var(--color-soft-beige) 100%
-    );
+    background: radial-gradient(circle at 60% 45%,
+        var(--color-cream) 0%,
+        var(--color-warm-ivory) 58%,
+        var(--color-soft-beige) 100%);
   }
 
   .celebrity-slide {
@@ -809,6 +815,10 @@
     object-fit: cover;
   }
 
+  .about__media img[data-parallax="image"] {
+    transform: scale(1.25) translate3d(0, var(--parallax-y, 0px), 0);
+  }
+
   .about__content {
     display: flex;
     flex-direction: column;
@@ -882,6 +892,7 @@
       opacity: 0;
       transform: translateY(10px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -1109,14 +1120,28 @@
   }
 
   /* 7. Salon Gallery */
+  .gallery-parallax-wrap {
+    position: relative;
+  }
+
+  #gallery {
+    position: sticky;
+    top: var(--gallery-sticky-top, 0px);
+    z-index: 1;
+    background-color: var(--bg-ivory);
+    overflow: clip;
+  }
+
   #testimonials {
     position: relative;
     z-index: 3;
+    box-shadow: 0 -24px 64px rgba(32, 24, 19, 0.1);
   }
 
   #booking {
     position: relative;
     z-index: 2;
+    background-color: var(--bg-ivory);
   }
 
   .gallery__filters {
@@ -1295,10 +1320,10 @@
   }
 
   .testimonial {
-    flex: 0 0 calc((100% - 1.5rem) / 2);
+    flex: 0 0 calc((100% - 3rem) / 2.1);
     scroll-snap-align: start;
-    padding-block-start: 1.5rem;
-    border-block-start: 1px solid var(--border-taupe);
+    padding: 1.5rem;
+    border: 1px solid var(--border-taupe);
     display: flex;
     flex-direction: column;
     justify-content: space-between;

@@ -35,6 +35,10 @@ export function initGallery() {
     if (statusEl) {
       statusEl.textContent = `Showing ${visibleItems.length} gallery ${visibleItems.length === 1 ? 'image' : 'images'}.`;
     }
+
+    if (window.ScrollTrigger) {
+      window.ScrollTrigger.refresh();
+    }
   };
 
   filterButtons.forEach((btn) => {
@@ -114,4 +118,51 @@ export function initGallery() {
       }
     }
   });
+
+  initGalleryParallax();
+}
+
+function initGalleryParallax() {
+  const gallery = document.getElementById('gallery');
+  const galleryInner = gallery?.querySelector('.container');
+  const testimonials = document.getElementById('testimonials');
+  if (!gallery || !galleryInner || !testimonials) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const updateStickyTop = () => {
+    const stickyTop = Math.min(0, window.innerHeight - gallery.offsetHeight);
+    gallery.style.setProperty('--gallery-sticky-top', `${stickyTop}px`);
+  };
+
+  updateStickyTop();
+  window.addEventListener('resize', updateStickyTop, { passive: true });
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(updateStickyTop);
+    ro.observe(gallery);
+  }
+
+  const gsapLib = window.gsap;
+  const ScrollTriggerLib = window.ScrollTrigger;
+  if (!gsapLib || !ScrollTriggerLib) return;
+
+  gsapLib.registerPlugin(ScrollTriggerLib);
+
+  gsapLib.fromTo(
+    galleryInner,
+    { y: 0, scale: 1, opacity: 1, transformOrigin: 'center bottom' },
+    {
+      y: -36,
+      scale: 0.97,
+      opacity: 0.45,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: testimonials,
+        start: 'top bottom',
+        end: 'top top',
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    }
+  );
 }

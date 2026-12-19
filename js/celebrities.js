@@ -297,6 +297,10 @@ export function initCelebrityShowcase(lenis) {
   // Mobile Overlapping Guest Scroll Animation (<= 900px, pure scrubbed pin, zero scroll lock)
   mm.add('(max-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
     const total = slides.length;
+    const getHeaderOffset = () => {
+      const header = document.querySelector('.site-header');
+      return header ? Math.ceil(header.getBoundingClientRect().height) : 0;
+    };
 
     slides.forEach((slide, i) => {
       gsapLib.set(slide, {
@@ -312,7 +316,7 @@ export function initCelebrityShowcase(lenis) {
         trigger: section,
         pin: stage,
         scrub: true,
-        start: 'top top',
+        start: () => `top ${getHeaderOffset()}px`,
         end: () => `+=${(total - 1) * window.innerHeight * 0.85}`,
         invalidateOnRefresh: true,
       },

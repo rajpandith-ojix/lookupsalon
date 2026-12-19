@@ -309,12 +309,64 @@ function initTestimonialsCarousel() {
   startAuto();
 }
 
+function initWhyListReveal() {
+  const items = Array.from(document.querySelectorAll('.why__item'));
+  if (!items.length) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
+
+  const gsapLib = window.gsap;
+  const ScrollTriggerLib = window.ScrollTrigger;
+
+  if (gsapLib && ScrollTriggerLib) {
+    gsapLib.registerPlugin(ScrollTriggerLib);
+    gsapLib.set(items, { opacity: 0, y: 24 });
+
+    ScrollTriggerLib.batch(items, {
+      start: 'top 86%',
+      once: true,
+      onEnter: (batch) => {
+        gsapLib.to(batch, {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.14,
+          ease: 'power3.out',
+          overwrite: true,
+        });
+      },
+    });
+    return;
+  }
+
+  if ('IntersectionObserver' in window) {
+    items.forEach((item, idx) => {
+      item.classList.add('reveal');
+      item.style.setProperty('--stagger', String(idx));
+    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    items.forEach((item) => observer.observe(item));
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const lenis = initSmoothScroll();
   initPreloader();
   initNavigation();
   initHeroCarousel();
   initCelebrityShowcase(lenis);
+  initWhyListReveal();
   initServices();
   initExpertsCarousel();
   initTestimonialsCarousel();
